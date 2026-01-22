@@ -1,0 +1,7 @@
+streamlit
+pandas
+numpy
+gensim
+vaderSentiment
+matplotlib
+wordcloud
