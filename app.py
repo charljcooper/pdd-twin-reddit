@@ -1,4 +1,6 @@
 import streamlit as st
+
+DEFAULT_K = 9
 import pandas as pd
 import numpy as np
 
@@ -94,6 +96,9 @@ def compute_vader_scores_cached(texts_tuple: tuple[str, ...]):
 
 
 # ---------------- UI ----------------
+if 'num_topics' in globals() and num_topics != DEFAULT_K:
+    st.warning("â ï¸ Exploratory mode: topic count differs from report (k â  9)")
+
 st.title("Reddit Parkinson's Discourse Overview: Topics & Sentiment")
 st.caption(
     "Upload a Reddit CSV. The dashboard fits **Gensim LDA** (matching your codebook) and computes **VADER** sentiment. "
