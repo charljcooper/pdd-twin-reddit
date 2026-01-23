@@ -102,7 +102,7 @@ if 'num_topics' in globals() and num_topics != DEFAULT_K:
 
 st.title("Reddit Parkinson's Discourse Overview: Topics & Sentiment")
 st.caption(
-    "Please upload the Reddit CSV. The dashboard allows exploration of topics and sentiments felt throughout the r/Parkinsons subreddit.
+    "Please upload the Reddit CSV. The dashboard allows exploration of topics and sentiments felt throughout the r/Parkinsons subreddit."
     "This dashboard fits **Gensim LDA** (matching codebook) and computes **VADER** sentiment. "
     "Text field: extra_cleaned_text."
 )
