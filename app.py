@@ -27,7 +27,7 @@ def get_vader() -> SentimentIntensityAnalyzer:
 
 
 def _tokenize(text: str) -> list[str]:
-    # Matches your codebook approach: split on whitespace after cleaning is already applied.
+    # Matches codebook approach: split on whitespace after cleaning is already applied.
     return [t for t in str(text).split() if len(t) >= 2 and t.isalpha()]
 
 
@@ -63,6 +63,7 @@ def fit_gensim_lda_cached(
 
 def doc_topic_matrix(lda: LdaModel, corpus, num_topics: int) -> np.ndarray:
     # Soft topic proportions per document (minimum_probability=0 gives full K-length vector)
+    # Fit defined k=9
     mat = np.zeros((len(corpus), num_topics), dtype=float)
     for i, dist in enumerate(lda.get_document_topics(corpus, minimum_probability=0)):
         for topic_id, prob in dist:
@@ -101,14 +102,15 @@ if 'num_topics' in globals() and num_topics != DEFAULT_K:
 
 st.title("Reddit Parkinson's Discourse Overview: Topics & Sentiment")
 st.caption(
-    "Upload a Reddit CSV. The dashboard fits **Gensim LDA** (matching your codebook) and computes **VADER** sentiment. "
+    "Please upload the Reddit CSV. The dashboard allows exploration of topics and sentiments felt throughout the r/Parkinsons subreddit.
+    "This dashboard fits **Gensim LDA** (matching codebook) and computes **VADER** sentiment. "
     "Text field: extra_cleaned_text."
 )
 
-uploaded = st.file_uploader("Upload your Reddit CSV", type=["csv"])
+uploaded = st.file_uploader("Please upload the Reddit CSV", type=["csv"])
 
 if uploaded is None:
-    st.info("Upload a CSV to begin.")
+    st.info("Please upload the CSV to begin.")
     st.stop()
 
 df = load_csv(uploaded)
@@ -138,7 +140,7 @@ with st.sidebar:
     st.divider()
     st.subheader("Topic Modelling (Gensim LDA)")
 
-    # Defaults are locked to match your codebook; you can expose these as sliders if desired.
+    # Defaults are locked to match codebook
     num_topics = st.slider("Number of topics (k)", 2, 20, 9, 1)
     topn_words = st.slider("Top words per topic", 5, 30, 12, 1)
 
@@ -226,7 +228,7 @@ with col2:
     st.dataframe(pd.DataFrame(rows), use_container_width=True)
 
 st.divider()
-st.subheader("Explore a topic")
+st.subheader("Explore a topic!")
 
 sel_topic = st.selectbox("Select topic", list(range(int(num_topics))), index=0)
 words, weights = top_words_for_topic_gensim(lda, int(sel_topic), int(topn_words))
@@ -287,6 +289,6 @@ if show_sentiment:
         st.info("created_datetime not available/parsable; skipping sentiment-over-time panel.")
 
 st.caption(
-    "Notes: Topics are fitted with **Gensim LdaModel** using Dictionary.filter_extremes(no_below/no_above) and soft prevalence (mean topic probability). "
+    "Notes: For the curious minds, Topics are fitted with **Gensim LdaModel** using Dictionary.filter_extremes(no_below/no_above) and soft prevalence (mean topic probability). "
     "For closest alignment with your report, set **Sample size** to the maximum and keep the advanced defaults (no_below=5, no_above=0.95, passes=10, seed=42)."
 )
